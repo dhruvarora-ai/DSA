@@ -6,7 +6,7 @@ public:
             if(address[p1]=='.'){
                 address.insert(p1,1,'[');
                 address.insert(p1+2,1,']');
-                p1+= 2;
+                p1+= 3;
             }
             else{
                 p1++;
