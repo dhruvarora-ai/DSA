@@ -3,7 +3,6 @@ public:
     string sortSentence(string s) {
         vector<string>v(9);
         int p1 = 0;
-        int p2 = 0;
         for(int i=0; i<s.size(); i++){
             if(i==s.size()-1){
                 v[s[i]-'0'-1] = s.substr(p1, i-p1);
