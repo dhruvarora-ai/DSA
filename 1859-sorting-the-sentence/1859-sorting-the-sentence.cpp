@@ -1,32 +1,27 @@
 class Solution {
 public:
     string sortSentence(string s) {
-        vector<string>v(9);
+        vector<string>arr(9);
         int p1 = 0;
         for(int i=0; i<s.size(); i++){
             if(i==s.size()-1){
-                v[s[i]-'0'-1] = s.substr(p1, i-p1);
-                continue;
+                arr[s[i]-'0'-1]  = s.substr(p1,i-p1);
             }
             if(s[i]==' '){
-                p1=i+1;
+                arr[s[i-1]-'0'-1] = s.substr(p1,i-p1-1);
+                p1 = i+1; 
+            }   
+        }
+        string s1;
+        for(int i = 0; i<arr.size(); i++){
+            if(arr[i]==""){
                 continue;
             }
-            if(s[i]-'0'<=9 && s[i]-'0'>=1){
-                v[s[i]-'0' - 1] = s.substr(p1, i-p1);
-                
+            if(s1!=""){
+                s1.push_back(' ');
             }
+            s1+= arr[i];
         }
-        string ans = "";
-        for(int i=0; i<v.size(); i++){
-            if(v[i]==""){
-                continue;
-            }
-            if(ans!=""){
-                ans+= ' ';
-            }
-            ans+= v[i];
-        }
-        return ans;
+        return s1;
     }
 };
