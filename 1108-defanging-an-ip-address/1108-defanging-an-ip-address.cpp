@@ -6,11 +6,10 @@ public:
             if(address[p1]=='.'){
                 address.insert(p1,1,'[');
                 address.insert(p1+2,1,']');
-                p1+= 3;
+                p1+=3;
+                continue;
             }
-            else{
-                p1++;
-            }
+            p1++;
         }
         return address;
     }
