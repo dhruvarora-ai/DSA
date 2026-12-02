@@ -1,24 +1,14 @@
 class Solution {
 public:
     bool check(vector<int>& nums) {
+        // a rotated sorted array must have atmost 1 point where the next el is greater than previous elemenet, including the last-first combo
+        int count = 0;
         int n= nums.size();
-        for (int i = 0; i < n; i++) {
-            vector<int> v;
-            v = nums;
-            reverse(v.begin(), v.begin()+i);
-            reverse(v.begin()+i, v.end());
-            reverse(v.begin(),v.end());
-            bool sorted = true;
-            for (int j = 1; j < n; j++) {
-                if (v[j] < v[j - 1]) {
-                    sorted = false;
-                    break;
-                }
-            }
-            if(sorted){
-                return true;
+        for(int i=0; i<n; i++){
+            if(nums[i]>nums[(i+1)%n]){
+                count++;
             }
         }
-        return false;
+        return count<=1;
     }
 };
